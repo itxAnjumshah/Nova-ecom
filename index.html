@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="A modern e-commerce storefront for mobiles and laptops." />
+	<title>NovaCart — Mobiles & Laptops</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet" />
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+	<div class="app-bg" aria-hidden="true"></div>
+
+	<header class="topbar">
+		<div class="container topbar-inner">
+			<a class="brand" href="#" aria-label="NovaCart home">
+				<span class="brand-mark" aria-hidden="true"></span>
+				<span class="brand-name">NovaCart</span>
+			</a>
+
+			<form class="search" role="search" aria-label="Search products">
+				<input type="search" id="searchInput" placeholder="Search mobiles, laptops, accessories…" autocomplete="off" />
+				<button type="button" class="icon-btn" id="clearSearch" aria-label="Clear search" title="Clear search">
+					<span aria-hidden="true">×</span>
+				</button>
+			</form>
+
+			<nav class="top-actions" aria-label="Primary">
+				<button class="pill" id="openMenu" type="button" aria-haspopup="dialog" aria-controls="menuDrawer">Menu</button>
+				<button class="pill" id="openFilters" type="button" aria-haspopup="dialog" aria-controls="filtersDrawer">Filters</button>
+				<button class="pill" id="openAuth" type="button" aria-haspopup="dialog" aria-controls="authDrawer">
+					<span id="authLabel">Login</span>
+				</button>
+				<button class="cart-btn" id="openCart" type="button" aria-haspopup="dialog" aria-controls="cartDrawer">
+					<span class="cart-btn-label">Cart</span>
+					<span class="cart-badge" id="cartCount" aria-label="Items in cart">0</span>
+				</button>
+			</nav>
+		</div>
+	</header>
+
+	<main class="container page">
+		<section class="hero">
+			<div class="hero-card">
+				<p class="eyebrow">MOBILES & LAPTOPS</p>
+				<h1>Upgrade your everyday tech.</h1>
+				<p class="subtitle">Premium devices, honest pricing, fast delivery, and a clean shopping experience.</p>
+				<div class="hero-actions">
+					<a class="btn primary" href="#shop" id="scrollShop">Shop deals</a>
+					<a class="btn ghost" href="#categories">Browse categories</a>
+				</div>
+				<div class="hero-stats" aria-label="Store highlights">
+					<div class="stat"><strong>24h</strong><span>dispatch</span></div>
+					<div class="stat"><strong>7‑day</strong><span>returns</span></div>
+					<div class="stat"><strong>Secure</strong><span>checkout</span></div>
+				</div>
+			</div>
+			<div class="hero-side" aria-hidden="true">
+				<div class="promo-tile">
+					<p class="promo-kicker">Today’s picks</p>
+					<p class="promo-title">Laptop deals up to 18% off</p>
+					<p class="promo-sub">Limited stock • Free shipping</p>
+				</div>
+				<div class="promo-tile alt">
+					<p class="promo-kicker">New arrivals</p>
+					<p class="promo-title">Flagship phones 2026</p>
+					<p class="promo-sub">AMOLED • 5G • Fast charge</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="categories" id="categories" aria-label="Browse categories">
+			<button class="cat" data-quick-category="Phones" type="button">
+				<span class="cat-title">Phones</span><span class="cat-sub">5G • AMOLED</span>
+			</button>
+			<button class="cat" data-quick-category="Laptops" type="button">
+				<span class="cat-title">Laptops</span><span class="cat-sub">Work • Gaming</span>
+			</button>
+			<button class="cat" data-quick-category="Accessories" type="button">
+				<span class="cat-title">Accessories</span><span class="cat-sub">Audio • Chargers</span>
+			</button>
+			<button class="cat" data-quick-category="Tablets" type="button">
+				<span class="cat-title">Tablets</span><span class="cat-sub">Study • Creators</span>
+			</button>
+		</section>
+
+		<section class="shop" id="shop">
+			<div class="shop-head">
+				<div>
+					<h2>Shop</h2>
+					<p class="muted">Find the right device by brand, price, and type.</p>
+				</div>
+				<div class="shop-meta">
+					<span class="count" id="productCount"></span>
+					<div class="sort">
+						<label for="sortSelect" class="sr-only">Sort products</label>
+						<select id="sortSelect">
+							<option value="featured">Featured</option>
+							<option value="price-asc">Price: Low to High</option>
+							<option value="price-desc">Price: High to Low</option>
+							<option value="rating-desc">Top rated</option>
+						</select>
+					</div>
+				</div>
+			</div>
+
+			<div class="layout">
+				<aside class="filters-panel" aria-label="Filters">
+					<div class="panel-title">Filters</div>
+					<div class="filter-block">
+						<div class="filter-label">Type</div>
+						<div class="chips" id="chips"></div>
+					</div>
+
+					<div class="filter-block">
+						<div class="filter-label">Brand</div>
+						<div class="checklist" id="brandList"></div>
+					</div>
+
+					<div class="filter-block">
+						<div class="filter-label">Price</div>
+						<div class="range">
+							<label class="range-row">
+								<span>Max</span>
+								<span class="range-value" id="priceValue"></span>
+							</label>
+							<input id="priceRange" type="range" min="150" max="2600" step="10" value="2600" />
+						</div>
+					</div>
+
+					<div class="filter-actions">
+						<button class="btn ghost" id="resetFilters" type="button">Reset</button>
+						<button class="btn primary" id="applyFilters" type="button">Apply</button>
+					</div>
+				</aside>
+
+				<section class="results" aria-label="Product results">
+					<div class="active-filters" id="activeFilters" aria-label="Active filters"></div>
+					<div class="product-grid" id="productGrid"></div>
+				</section>
+			</div>
+		</section>
+
+		<footer class="footer">
+			<div class="footer-inner">
+				<div>
+					<div class="footer-brand">NovaCart</div>
+					<p class="muted">Demo storefront UI. Hook it to your backend later.</p>
+				</div>
+				<div class="footer-links">
+					<a href="#shop">Shop</a>
+					<a href="#categories">Categories</a>
+					<a href="#" id="openCartFooter">Cart</a>
+				</div>
+			</div>
+		</footer>
+	</main>
+
+	<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+
+	<aside class="drawer" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+		<div class="drawer-head">
+			<strong>Menu</strong>
+			<button class="icon-btn" type="button" data-close-drawer aria-label="Close menu">×</button>
+		</div>
+		<div class="drawer-body">
+			<nav class="menu" aria-label="Site menu">
+				<a class="menu-link" href="#top">Home</a>
+				<a class="menu-link" href="#shop">Shop</a>
+				<a class="menu-link" href="#categories">Categories</a>
+				<a class="menu-link" href="#" id="openCartMenu">Cart</a>
+				<a class="menu-link" href="#" id="openAuthMenu">Login / Sign up</a>
+				<button class="menu-link" type="button" id="logoutBtn" hidden>Logout</button>
+			</nav>
+			<div class="menu-note muted small">
+				This is a demo storefront. Add pages like checkout/login later.
+			</div>
+		</div>
+		<div class="drawer-foot">
+			<a class="btn ghost" href="#shop">Browse</a>
+			<button class="btn primary" type="button" id="menuShopNow">Shop now</button>
+		</div>
+	</aside>
+
+	<aside class="drawer" id="authDrawer" role="dialog" aria-modal="true" aria-label="Account" hidden>
+		<div class="drawer-head">
+			<strong id="authTitle">Login</strong>
+			<button class="icon-btn" type="button" data-close-drawer aria-label="Close account">×</button>
+		</div>
+		<div class="drawer-body">
+			<div class="auth">
+				<div class="auth-tabs" role="tablist" aria-label="Authentication tabs">
+					<button class="chip active" type="button" id="tabLogin" aria-selected="true">Login</button>
+					<button class="chip" type="button" id="tabSignup" aria-selected="false">Sign up</button>
+				</div>
+
+				<form class="form" id="loginForm" novalidate>
+					<div class="field">
+						<label for="loginEmail">Email</label>
+						<input id="loginEmail" name="email" inputmode="email" required placeholder="you@example.com" autocomplete="email" />
+					</div>
+					<div class="field">
+						<label for="loginPassword">Password</label>
+						<input id="loginPassword" name="password" type="password" required placeholder="••••••••" autocomplete="current-password" />
+					</div>
+					<div class="error" id="loginError" hidden></div>
+					<button class="btn primary full" type="submit">Login</button>
+					<p class="muted small">Demo login (stored in browser only).</p>
+				</form>
+
+				<form class="form" id="signupForm" hidden novalidate>
+					<div class="grid2">
+						<div class="field">
+							<label for="signupName">Full name</label>
+							<input id="signupName" name="name" required placeholder="Your name" autocomplete="name" />
+						</div>
+						<div class="field">
+							<label for="signupPhone">Phone</label>
+							<input id="signupPhone" name="phone" inputmode="tel" required placeholder="0300 0000000" autocomplete="tel" />
+						</div>
+					</div>
+					<div class="field">
+						<label for="signupEmail">Email</label>
+						<input id="signupEmail" name="email" inputmode="email" required placeholder="you@example.com" autocomplete="email" />
+					</div>
+					<div class="field">
+						<label for="signupPassword">Password</label>
+						<input id="signupPassword" name="password" type="password" required placeholder="Min 6 characters" autocomplete="new-password" />
+					</div>
+					<div class="error" id="signupError" hidden></div>
+					<button class="btn primary full" type="submit">Create account</button>
+					<p class="muted small">Demo sign up (stored in browser only).</p>
+				</form>
+
+				<div class="success" id="authSuccess" hidden>
+					<div class="success-title">Welcome</div>
+					<p class="muted" id="authSuccessText">You are logged in.</p>
+					<button class="btn primary full" id="authContinue" type="button">Continue</button>
+				</div>
+			</div>
+		</div>
+		<div class="drawer-foot">
+			<button class="btn ghost" type="button" id="authClose">Close</button>
+			<button class="btn primary" type="button" id="authLogout" hidden>Logout</button>
+		</div>
+	</aside>
+
+	<aside class="drawer" id="filtersDrawer" role="dialog" aria-modal="true" aria-label="Filters" hidden>
+		<div class="drawer-head">
+			<strong>Filters</strong>
+			<button class="icon-btn" type="button" data-close-drawer aria-label="Close filters">×</button>
+		</div>
+		<div class="drawer-body">
+			<div class="filter-block">
+				<div class="filter-label">Type</div>
+				<div class="chips" id="chipsMobile"></div>
+			</div>
+			<div class="filter-block">
+				<div class="filter-label">Brand</div>
+				<div class="checklist" id="brandListMobile"></div>
+			</div>
+			<div class="filter-block">
+				<div class="filter-label">Price</div>
+				<div class="range">
+					<label class="range-row">
+						<span>Max</span>
+						<span class="range-value" id="priceValueMobile"></span>
+					</label>
+					<input id="priceRangeMobile" type="range" min="150" max="2600" step="10" value="2600" />
+				</div>
+			</div>
+		</div>
+		<div class="drawer-foot">
+			<button class="btn ghost" id="resetFiltersMobile" type="button">Reset</button>
+			<button class="btn primary" id="applyFiltersMobile" type="button">Apply</button>
+		</div>
+	</aside>
+
+	<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Cart" hidden>
+		<div class="drawer-head">
+			<strong>Your cart</strong>
+			<button class="icon-btn" type="button" data-close-drawer aria-label="Close cart">×</button>
+		</div>
+		<div class="drawer-body">
+			<div class="cart-items" id="cartItems"></div>
+			<div class="cart-summary">
+				<div class="row"><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+				<div class="row"><span>Shipping</span><strong id="cartShipping">$0</strong></div>
+				<div class="row total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+				<p class="muted small">Taxes calculated at checkout (demo).</p>
+			</div>
+		</div>
+		<div class="drawer-foot">
+			<button class="btn ghost" id="clearCart" type="button">Clear</button>
+			<button class="btn primary" id="checkoutBtn" type="button">Checkout</button>
+		</div>
+	</aside>
+
+	<aside class="drawer" id="checkoutDrawer" role="dialog" aria-modal="true" aria-label="Checkout" hidden>
+		<div class="drawer-head">
+			<strong>Checkout</strong>
+			<button class="icon-btn" type="button" data-close-drawer aria-label="Close checkout">×</button>
+		</div>
+		<div class="drawer-body">
+			<div class="checkout" id="checkoutRoot">
+				<div class="checkout-summary">
+					<div class="row"><span>Subtotal</span><strong id="checkoutSubtotal">$0</strong></div>
+					<div class="row"><span>Shipping</span><strong id="checkoutShipping">$0</strong></div>
+					<div class="row total"><span>Total</span><strong id="checkoutTotal">$0</strong></div>
+				</div>
+
+				<form class="form" id="checkoutForm" autocomplete="on" novalidate>
+					<div class="form-title">Shipping details</div>
+					<div class="grid2">
+						<div class="field">
+							<label for="shipName">Full name</label>
+							<input id="shipName" name="name" required placeholder="Your name" />
+						</div>
+						<div class="field">
+							<label for="shipPhone">Phone</label>
+							<input id="shipPhone" name="phone" inputmode="tel" required placeholder="0300 0000000" />
+						</div>
+					</div>
+					<div class="field">
+						<label for="shipEmail">Email</label>
+						<input id="shipEmail" name="email" inputmode="email" required placeholder="you@example.com" />
+					</div>
+					<div class="field">
+						<label for="shipAddress">Address</label>
+						<input id="shipAddress" name="address" required placeholder="Street, area" />
+					</div>
+					<div class="grid2">
+						<div class="field">
+							<label for="shipCity">City</label>
+							<input id="shipCity" name="city" required placeholder="Karachi" />
+						</div>
+						<div class="field">
+							<label for="shipZip">Postal code</label>
+							<input id="shipZip" name="zip" inputmode="numeric" required placeholder="12345" />
+						</div>
+					</div>
+
+					<div class="form-title">Payment</div>
+					<div class="pay-methods" role="radiogroup" aria-label="Payment method">
+						<label class="pay-card">
+							<input type="radio" name="payMethod" value="card" checked />
+							<span>
+								<strong>Card</strong>
+								<span class="muted small">Visa / Mastercard</span>
+							</span>
+						</label>
+						<label class="pay-card">
+							<input type="radio" name="payMethod" value="cod" />
+							<span>
+								<strong>Cash on delivery</strong>
+								<span class="muted small">Pay when you receive</span>
+							</span>
+						</label>
+					</div>
+
+					<div id="cardFields">
+						<div class="grid2">
+							<div class="field">
+								<label for="cardName">Name on card</label>
+								<input id="cardName" name="cardName" placeholder="A. Khan" />
+							</div>
+							<div class="field">
+								<label for="cardNumber">Card number</label>
+								<input id="cardNumber" name="cardNumber" inputmode="numeric" placeholder="4242 4242 4242 4242" />
+							</div>
+						</div>
+						<div class="grid2">
+							<div class="field">
+								<label for="cardExp">Expiry</label>
+								<input id="cardExp" name="cardExp" inputmode="numeric" placeholder="MM/YY" />
+							</div>
+							<div class="field">
+								<label for="cardCvc">CVC</label>
+								<input id="cardCvc" name="cardCvc" inputmode="numeric" placeholder="123" />
+							</div>
+						</div>
+					</div>
+
+					<div class="error" id="checkoutError" hidden></div>
+					<button class="btn primary full" id="payNowBtn" type="submit">Pay now</button>
+					<p class="muted small">Demo payment UI only. No real transaction.</p>
+				</form>
+
+				<div class="success" id="checkoutSuccess" hidden>
+					<div class="success-title">Payment successful</div>
+					<p class="muted">Your order has been placed. We’ll send updates by email/SMS.</p>
+					<button class="btn primary full" id="continueShopping" type="button">Continue shopping</button>
+				</div>
+			</div>
+		</div>
+		<div class="drawer-foot">
+			<button class="btn ghost" id="backToCart" type="button">Back</button>
+			<button class="btn primary" id="placeOrderBtn" type="button">Place order</button>
+		</div>
+	</aside>
+
+	<div class="toast" id="toast" aria-live="polite"></div>
+
+	<script src="script.js"></script>
+</body>
+</html>
